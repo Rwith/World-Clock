@@ -2,20 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clock</title>
   <link rel="stylesheet" href="clock.css" />
 </head>
 <body>
-  <div id="widget">
-    <div class="wg-header" id="drag-handle">
-      <span class="wg-name" id="wg-name">City</span>
-      <button class="wg-close" id="wg-close" title="Close">&#215;</button>
-    </div>
-    <div class="wg-time" id="wg-time">--:--:--</div>
-    <div class="wg-date" id="wg-date">---</div>
-    <div class="wg-tz"   id="wg-tz">UTC</div>
+  <div id="tile">
+    <header><span id="sky"></span><button id="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <p id="time"><b id="hm"></b><small id="sec"></small></p>
+    <p id="name"></p>
+    <p id="meta"></p>
   </div>
+  <script src="cities.js"></script>
+  <script src="shared.js"></script>
   <script src="clock.js"></script>
 </body>
 </html>

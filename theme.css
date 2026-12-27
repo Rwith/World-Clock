@@ -1,0 +1,36 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('vendor/geist.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+:root {
+  --bg:      #0e1218;
+  --ocean:   #151b24;
+  --raised:  #181e28;
+  --hover:   #202834;
+  --line:    rgba(255, 255, 255, 0.08);
+  --text:    #ffffff;
+  --muted:   #9aa5b8;
+  --day:     #ffc56e;
+  --night:   #93a8ff;
+  --font:    'Geist', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--night); outline-offset: 2px; }
+svg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

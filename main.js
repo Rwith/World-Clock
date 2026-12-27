@@ -7,6 +7,14 @@ const path = require('path');
 const clockWindows = new Set();
 let mainWindow;
 
+const titleBar = {
+  win32: {
+    titleBarStyle: 'hidden',
+    titleBarOverlay: { color: '#151b24', symbolColor: '#9aa5b8', height: 36 },
+  },
+  darwin: { titleBarStyle: 'hiddenInset' },
+}[process.platform] || {};
+
 // ─── Main Window ──────────────────────────────────────────────────────────────
 function createMainWindow() {
   mainWindow = new BrowserWindow({
@@ -14,14 +22,15 @@ function createMainWindow() {
     height: 860,
     minWidth: 900,
     minHeight: 600,
-    backgroundColor: '#0b0f17',
+    backgroundColor: '#0e1218',
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     autoHideMenuBar: true,
-    titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+    // Blend the title bar into the app; Linux keeps its normal frame
+    ...titleBar,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
     },
   });
 
@@ -39,10 +48,10 @@ function createMainWindow() {
 }
 
 // ─── Floating Clock Windows ───────────────────────────────────────────────────
-ipcMain.handle('spawn-clock', (_event, { name, tz, x, y }) => {
+ipcMain.handle('spawn-clock', (_event, { name, x, y }) => {
   const win = new BrowserWindow({
-    width: 185,
-    height: 122,
+    width: 180,
+    height: 180,
     x: Math.round(x),
     y: Math.round(y),
     frame: false,
@@ -50,17 +59,16 @@ ipcMain.handle('spawn-clock', (_event, { name, tz, x, y }) => {
     alwaysOnTop: true,
     resizable: false,
     skipTaskbar: true,
-    hasShadow: true,
+    hasShadow: false, // the tile draws its own
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
     },
   });
 
   win.loadFile('clock.html', {
-    query: { name, tz },
+    query: { name },
   });
 
   clockWindows.add(win);
@@ -76,6 +84,15 @@ ipcMain.on('close-window', (event) => {
 });
 
 // ─── App Lifecycle ────────────────────────────────────────────────────────────
+// Launching the app again brings the main window back, which matters when it
+// was closed and only desktop clocks are left
+if (!app.requestSingleInstanceLock()) app.exit();
+app.on('second-instance', () => {
+  if (!mainWindow) return createMainWindow();
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.focus();
+});
+
 app.whenReady().then(() => {
   // Remove the native menu bar entirely on all platforms
   Menu.setApplicationMenu(null);
@@ -83,7 +100,7 @@ app.whenReady().then(() => {
   createMainWindow();
 
   app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createMainWindow();
+    if (!mainWindow) createMainWindow();
   });
 });
 

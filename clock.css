@@ -1,95 +1,32 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@import url('theme.css');
 
-html, body {
-  background: transparent;
-  overflow: hidden;
-  user-select: none;
-  -webkit-app-region: no-drag;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+html, body { height: 100%; background: transparent; overflow: hidden; }
+body { padding: 10px; }
 
-#widget {
-  background: rgba(12, 17, 28, 0.97);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 14px;
-  padding: 10px 15px 13px;
-  min-width: 160px;
-  box-shadow:
-    0 8px 40px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(255,255,255,0.04),
-    inset 0 1px 0 rgba(255,255,255,0.06);
-  animation: pop-in 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@keyframes pop-in {
-  from { transform: scale(0.80); opacity: 0; }
-  to   { transform: scale(1);    opacity: 1; }
-}
-
-/* ── Header / drag handle ── */
-.wg-header {
+/* The whole tile moves the window; only the close button is clickable */
+#tile {
+  --sky: var(--night);
+  height: 160px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 7px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-  cursor: move;
+  flex-direction: column;
+  padding: 14px 16px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #1f2740, #10141d 75%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
   -webkit-app-region: drag;
 }
+#tile.is-day { --sky: var(--day); background: linear-gradient(160deg, #3a3128, #151922 75%); }
 
-.wg-name {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: rgba(136,146,170,0.9);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
+#sky { color: var(--sky); }
+#sky svg { width: 20px; }
+#close { padding: 5px; margin: -2px -4px 0 0; border-radius: 50%; color: var(--muted); -webkit-app-region: no-drag; }
+#close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+#close svg { width: 14px; }
 
-.wg-close {
-  -webkit-app-region: no-drag;
-  background: none;
-  border: none;
-  color: rgba(74,84,104,0.9);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 1px 3px;
-  margin-left: 8px;
-  flex-shrink: 0;
-  border-radius: 4px;
-  transition: color 0.15s, background 0.15s;
-}
-
-.wg-close:hover {
-  color: #f0524f;
-  background: rgba(240,82,79,0.12);
-}
-
-/* ── Time / date ── */
-.wg-time {
-  font-size: 1.55rem;
-  font-weight: 300;
-  font-variant-numeric: tabular-nums;
-  color: #ffffff;
-  line-height: 1.2;
-  margin-top: 3px;
-  letter-spacing: 0.03em;
-}
-
-.wg-date {
-  font-size: 0.63rem;
-  color: rgba(74,84,104,0.9);
-  margin-top: 3px;
-  letter-spacing: 0.02em;
-}
-
-.wg-tz {
-  font-size: 0.6rem;
-  color: rgba(74,84,104,0.75);
-  margin-top: 1px;
-}
+#time { white-space: nowrap; line-height: 1.1; }
+#time b { font-size: 38px; font-weight: 300; letter-spacing: -0.04em; }
+#time small { margin-left: 4px; font-size: 12px; color: var(--muted); }
+#name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#meta { font-size: 12px; color: var(--muted); white-space: nowrap; }

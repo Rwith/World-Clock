@@ -4,38 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Clock</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>&#127758; World Clock</h1>
-    <div id="local-time">
-      <span id="local-city">Your Location</span>
-      <span id="local-clock">--:--:--</span>
-      <span id="local-date">---</span>
-    </div>
-  </header>
+  <div id="titlebar">World Clock</div>
 
-  <div id="map"></div>
-
-  <div id="city-panel">
-    <div id="city-panel-header">
-      <span class="panel-label">City Times</span>
-      <div id="city-add-controls">
-        <select id="city-select">
-          <option value="">&#8212; Add a city &#8212;</option>
-        </select>
-        <button id="add-city-btn">+ Add</button>
+  <main>
+    <section id="stage">
+      <div id="map"></div>
+      <div id="local">
+        <p id="local-zone"></p>
+        <p id="local-time"><b id="local-hm"></b><small id="local-s"></small></p>
+        <p id="local-date"></p>
       </div>
-      <span id="drag-hint">&#8689; Drag any card to create a floating desktop clock</span>
-    </div>
-    <div id="city-cards"></div>
-  </div>
+    </section>
 
-  <div id="floating-clocks"></div>
+    <section id="panel">
+      <div id="toolbar">
+        <div id="picker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <input id="search" type="text" placeholder="Add a city" autocomplete="off" spellcheck="false"
+                 role="combobox" aria-label="Add a city" aria-expanded="false" aria-controls="results" aria-autocomplete="list" />
+          <ul id="results" role="listbox" aria-label="Cities" hidden></ul>
+        </div>
+        <p id="hint">Drag a card onto your desktop to keep it there</p>
+        <button id="format" title="Switch between 12 and 24-hour time"></button>
+      </div>
+      <div id="cards"></div>
+      <p id="empty" hidden>No cities yet. Add one above, or click a dot on the map.</p>
+    </section>
+  </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/land.js"></script>
+  <script src="cities.js"></script>
+  <script src="shared.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
